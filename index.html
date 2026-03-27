@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>工廠電子看板</title>
+  <style>
+    body {
+      background: #0a192f;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+    h1 {
+      color: #00d4ff;
+    }
+    .machine {
+      border: 1px solid #00d4ff;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .running { color: #00ff88; }
+    .stop { color: #ff4d4d; }
+    .idle { color: #cccccc; }
+  </style>
+</head>
+<body>
+
+<h1>📊 工廠即時電子看板</h1>
+
+<div id="dashboard"></div>
+
+<script>
+const data = [
+  { name: "SB-1", status: "加工中", output: 120 },
+  { name: "SB-2", status: "停止", output: 80 },
+  { name: "SB-3", status: "未蒐集", output: 0 }
+];
+
+function render() {
+  let html = "";
+  data.forEach(m => {
+    let statusClass = m.status === "加工中" ? "running" :
+                      m.status === "停止" ? "stop" : "idle";
+
+    html += `
+      <div class="machine">
+        <h2>${m.name}</h2>
+        <p class="${statusClass}">狀態：${m.status}</p>
+        <p>今日產量：${m.output}</p>
+      </div>
+    `;
+  });
+  document.getElementById("dashboard").innerHTML = html;
+}
+
+render();
+</script>
+
+</body>
+</html>
